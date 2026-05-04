@@ -1,0 +1,54 @@
+{% extends "blog/base.html" %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Crear Post</h4>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- TITULO -->
+                    <div class="mb-3">
+                        <label class="form-label">Título</label>
+                        {{ form.titulo }}
+                    </div>
+
+                    <!-- CONTENIDO -->
+                    <div class="mb-3">
+                        <label class="form-label">Contenido</label>
+                        {{ form.contenido }}
+                    </div>
+
+                    <!-- AUTOR -->
+                    <div class="mb-3">
+                        <label class="form-label">Autor</label>
+                        {{ form.autor }}
+                    </div>
+
+                    <!-- CATEGORIA -->
+                    <div class="mb-3">
+                        <label class="form-label">Categoría</label>
+                        {{ form.categoria }}
+                    </div>
+
+                    <button class="btn btn-success w-100">
+                        Publicar Post 🚀
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

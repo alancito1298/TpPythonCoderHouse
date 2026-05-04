@@ -1,0 +1,62 @@
+{% extends "blog/base.html" %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <!-- CARD BUSQUEDA -->
+        <div class="card shadow mb-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Buscar Post </h4>
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="input-group">
+                        {{ form.titulo }}
+                        <button class="btn btn-info text-white">Buscar</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <!-- RESULTADOS -->
+        {% if resultados %}
+
+            <h5 class="mb-3">Resultados encontrados:</h5>
+
+            {% for post in resultados %}
+                <div class="card mb-3 shadow-sm">
+                    <div class="card-body">
+
+                        <h5 class="card-title">{{ post.titulo }}</h5>
+
+                        <p class="card-text">
+                            {{ post.contenido|truncatechars:100 }}
+                        </p>
+
+                        <small class="text-muted">
+                            Autor: {{ post.autor }} | Categoría: {{ post.categoria }}
+                        </small>
+
+                    </div>
+                </div>
+            {% endfor %}
+
+        {% elif form.is_bound %}
+            <!-- cuando buscó pero no hay resultados -->
+            <div class="alert alert-warning text-center">
+                No se encontraron resultados 
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}
