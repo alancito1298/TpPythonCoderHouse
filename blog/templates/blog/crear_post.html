@@ -1,0 +1,99 @@
+{% extends "blog/base.html" %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h1 class="mb-4">
+                    Crear Post
+                </h1>
+
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ form.titulo.label }}
+                        </label>
+
+                        {{ form.titulo }}
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ form.subtitulo.label }}
+                        </label>
+
+                        {{ form.subtitulo }}
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ form.contenido.label }}
+                        </label>
+
+                        {{ form.contenido }}
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ form.fecha.label }}
+                        </label>
+
+                        {{ form.fecha }}
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ form.categoria.label }}
+                        </label>
+
+                        {{ form.categoria }}
+
+                    </div>
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ form.imagen.label }}
+                        </label>
+                    
+                        {{ form.imagen }}
+                    
+                    </div>
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                    >
+                        Crear
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

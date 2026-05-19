@@ -1,0 +1,41 @@
+{% extends "blog/base.html" %}
+<h1>Posts</h1>
+
+{% for post in posts %}
+
+    <hr>
+    {% if post.imagen %}
+
+    <img
+        src="{{ post.imagen.url }}"
+        class="img-fluid rounded mb-3"
+    >
+
+{% endif %}
+    <h2>{{ post.titulo }}</h2>
+
+    <h4>{{ post.subtitulo }}</h4>
+
+    <p>{{ post.contenido }}</p>
+
+    <p>
+        Autor: {{ post.autor.nombre }}
+    </p>
+
+    {% if user.is_authenticated and post.autor.nombre == user.username %}
+
+        <a href="/editar/{{ post.id }}">
+            Editar
+        </a>
+
+        <a href="/eliminar/{{ post.id }}">
+            Eliminar
+        </a>
+
+    {% endif %}
+
+{% empty %}
+
+    <p>No hay posts.</p>
+
+{% endfor %}

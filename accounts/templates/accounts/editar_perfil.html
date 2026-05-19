@@ -1,0 +1,61 @@
+{% extends "blog/base.html" %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h1 class="mb-4">
+                    Editar Perfil
+                </h1>
+
+                <form
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ form.avatar.label }}
+                        </label>
+
+                        {{ form.avatar }}
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            {{ form.biografia.label }}
+                        </label>
+
+                        {{ form.biografia }}
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark"
+                    >
+                        Guardar Cambios
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

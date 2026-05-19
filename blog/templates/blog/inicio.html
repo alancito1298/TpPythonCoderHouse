@@ -8,8 +8,41 @@
 
     {% for post in posts %}
         <div class="col-md-4 mb-4">
-            <div class="card shadow-sm h-100">
+            <div class="mt-auto">
+                <div class="d-flex align-items-center gap-2 mb-2">
 
+                    {% if post.autor.usuario.perfil.avatar %}
+                
+                        <img
+                            src="{{ post.autor.usuario.perfil.avatar.url }}"
+                            class="rounded-circle"
+                            width="40"
+                            height="40"
+                            style="object-fit: cover;"
+                        >
+                
+                    {% endif %}
+                
+                    <strong>
+                        {{ post.autor.nombre }}
+                    </strong>
+                
+                </div>
+                <small class="text-muted">
+                    Autor: {{ post.autor }} <br>
+                    Categoría: {{ post.categoria }}
+                    
+                </small>
+            </div>
+            <div class="card shadow-sm h-100">
+                {% if post.imagen %}
+
+                <img
+                    src="{{ post.imagen.url }}"
+                    class="img-fluid rounded mb-3"
+                >
+            
+            {% endif %}
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">{{ post.titulo }}</h5>
 
@@ -17,14 +50,19 @@
                         {{ post.contenido|truncatechars:120 }}
                     </p>
 
-                    <div class="mt-auto">
-                        <small class="text-muted">
-                            Autor: {{ post.autor }} <br>
-                            Categoría: {{ post.categoria }}
-                        </small>
-                    </div>
+                   
                 </div>
+                {% if user.is_authenticated and post.autor.nombre == user.username %}
 
+                <a href="/editar/{{ post.id }}">
+                    Editar
+                </a>
+            
+                <a href="/eliminar/{{ post.id }}">
+                    Eliminar
+                </a>
+            
+            {% endif %}
             </div>
         </div>
     {% empty %}

@@ -1,0 +1,26 @@
+{% extends 'blog/base.html' %}
+
+{% block contenido %}
+
+<h1>About</h1>
+
+{% if about %}
+    {% if about.imagen %}
+        <img src="{{ about.imagen.url }}" width="200">
+    {% endif %}
+
+    <h2>{{ about.usuario.username }}</h2>
+
+    <p>
+        {{ about.descripcion }}
+    </p>
+
+{% else %}
+
+    <p>
+        El usuario todavía no completó su información.
+    </p>
+
+{% endif %}
+
+{% endblock %}
